@@ -80,7 +80,7 @@ function Row({ item, me, onEdit, onSave, scheduled, addTo }: {
 }) {
   return (
     <li className={`row ${item.status}`}>
-      {scheduled && <span className="time">{item.time ? fmtTime(item.time) : ''}</span>}
+      {scheduled && item.time && <span className="time">{fmtTime(item.time)}</span>}
       <button className="row-main" onClick={() => onEdit(item)}>
         <span className="row-title">{CATEGORY_ICON[item.category]} {item.title}</span>
         <span className="row-meta">

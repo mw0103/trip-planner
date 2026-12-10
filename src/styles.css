@@ -107,4 +107,6 @@ label.inline span { width: 110px; flex: none; }
   table.list, .list tbody, .list tr, .list td { display: block; width: 100%; }
   .list tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
   .list td { border: 0; padding: 3px 10px; }
+  /* Place, when, status and want-to-go share one line on phones so a row isn't five lines tall. */
+  .list td:not(:first-child) { display: inline-block; width: auto; padding-right: 4px; }
 }
