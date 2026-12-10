@@ -1,0 +1,31 @@
+rules_version = '2';
+// Access model: whoever holds a trip's share link can read and edit that trip.
+// The 32-character random key in the link is the secret. Listing trips is never
+// allowed, so a key can't be discovered, and nothing can be hard-deleted.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validKey(k) {
+      return k.size() >= 32 && k.size() <= 64;
+    }
+    function smallString(v, max) {
+      return v is string && v.size() <= max;
+    }
+
+    match /trips/{tripKey} {
+      allow get: if validKey(tripKey);
+      allow create, update: if validKey(tripKey)
+        && smallString(request.resource.data.name, 200)
+        && request.resource.data.days is map
+        && request.resource.data.days.size() <= 120;
+
+      match /items/{itemId} {
+        allow get, list: if validKey(tripKey);
+        allow create, update: if validKey(tripKey)
+          && smallString(request.resource.data.title, 300)
+          && smallString(request.resource.data.notes, 5000)
+          && smallString(request.resource.data.link, 2000)
+          && request.resource.data.updatedAt is int;
+      }
+    }
+  }
+}

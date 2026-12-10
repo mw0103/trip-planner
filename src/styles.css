@@ -1,0 +1,110 @@
+:root {
+  --bg: #faf7f2; --card: #fff; --text: #1f1d1a; --muted: #6b665e; --line: #e6e0d6;
+  --accent: #c0392b; --accent-soft: #fbe9e6; --green: #2e7d4f; --blue: #2d5f8b;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', sans-serif;
+  color: var(--text); background: var(--bg); line-height: 1.4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171614; --card: #22201d; --text: #f1ede6; --muted: #a39d93; --line: #39352f; --accent: #e0645a; --accent-soft: #3a2422; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.danger { color: var(--accent); }
+button.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+button.small { padding: 2px 8px; font-size: .85em; }
+button.link { border: 0; background: none; padding: 0; color: var(--blue); text-align: left; }
+button.link.strong { color: var(--text); font-weight: 600; }
+input, select, textarea { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: var(--card); width: 100%; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9em; color: var(--muted); margin-bottom: 10px; }
+label.check { flex-direction: row; align-items: center; margin: 0; white-space: nowrap; }
+label.check input { width: auto; }
+h1 { font-size: 1.35em; margin: 0; } h2 { margin: 0 0 4px; font-size: 1.2em; } h3 { font-size: 1em; margin: 0 0 8px; } h4 { margin: 14px 0 6px; font-size: .9em; color: var(--muted); }
+.muted { color: var(--muted); } .hint { font-size: .9em; margin: 0 0 10px; } .error { color: var(--accent); }
+.center { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: min(640px, 100%); display: flex; flex-direction: column; gap: 8px; }
+.card.narrow { width: min(400px, 100%); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+.spacer { flex: 1; }
+.who { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.who button { padding: 10px 18px; font-weight: 600; }
+
+.app { max-width: 1200px; margin: 0 auto; padding: 12px 16px 60px; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0 14px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+.title { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px; }
+.badge { font-size: .72em; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.badge.shared { border-color: var(--green); color: var(--green); }
+.tabs { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.tabs button { border: 0; background: transparent; }
+.tabs button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; background: var(--card); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-pop { position: absolute; right: 0; top: 110%; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px; display: flex; flex-direction: column; min-width: 200px; box-shadow: 0 8px 24px #0002; }
+.menu-pop button { border: 0; text-align: left; }
+
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-head { font-size: .8em; color: var(--muted); text-align: center; }
+.cal-cell { min-height: 118px; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 10px; overflow: hidden; }
+.cal-cell:hover { border-color: var(--accent); }
+.cal-cell.off { background: transparent; border: 1px dashed var(--line); opacity: .5; }
+.cal-date { font-size: .8em; color: var(--muted); }
+.cal-place { font-weight: 600; font-size: .9em; color: var(--accent); }
+.cal-cell ul { list-style: none; margin: 2px 0 0; padding: 0; font-size: .8em; }
+.cal-cell li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-cell li.more { color: var(--muted); }
+li.booked b, li.booked { color: var(--green); }
+
+.day-nav { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.day-nav button { font-size: 1.4em; padding: 2px 14px; }
+.day-nav p { margin: 0; }
+.day-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
+.timeline, .ideas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.row.booked { border-left: 4px solid var(--green); }
+.row.done { opacity: .6; }
+.row .time { width: 64px; flex: none; font-weight: 600; font-size: .9em; padding-top: 1px; }
+.row-main { flex: 1; border: 0; background: none; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row-title { font-weight: 600; }
+.row-meta { font-size: .8em; color: var(--muted); }
+.row-notes { font-size: .85em; color: var(--muted); white-space: pre-wrap; }
+.row-side { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.linkout { font-size: .85em; color: var(--blue); }
+.interest { border-radius: 99px; padding: 2px 10px; color: var(--muted); }
+.interest.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+.filters input[type=search] { flex: 2 1 200px; width: auto; }
+.filters select { flex: 1 1 120px; width: auto; }
+table.list { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.list th { text-align: left; font-size: .8em; color: var(--muted); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.list td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.list tr.skipped td { opacity: .5; }
+.pill { font-size: .78em; padding: 2px 8px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); }
+.pill.planned { color: var(--blue); border-color: var(--blue); }
+.pill.booked { color: var(--green); border-color: var(--green); }
+
+.modal-back { position: fixed; inset: 0; background: #0006; display: grid; place-items: center; padding: 16px; z-index: 20; }
+.modal { background: var(--card); border-radius: 14px; padding: 20px; width: min(560px, 100%); max-height: 92vh; overflow: auto; }
+.modal-actions { display: flex; gap: 8px; margin-top: 8px; }
+.days-edit { display: flex; flex-direction: column; gap: 4px; max-height: 50vh; overflow: auto; padding-right: 4px; }
+label.inline { flex-direction: row; align-items: center; margin: 0; }
+label.inline span { width: 110px; flex: none; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; }
+
+@media (max-width: 760px) {
+  .tabs { order: 3; width: 100%; } .tabs button { flex: 1; }
+  .cal { grid-template-columns: 1fr; } .cal-head, .cal-cell.off { display: none; }
+  .cal-cell { min-height: 0; }
+  .day-cols { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr 1fr; } .grid3 label:first-child { grid-column: span 2; }
+  table.list thead { display: none; }
+  table.list, .list tbody, .list tr, .list td { display: block; width: 100%; }
+  .list tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .list td { border: 0; padding: 3px 10px; }
+}
