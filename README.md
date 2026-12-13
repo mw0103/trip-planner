@@ -10,16 +10,18 @@ place ideas on days.
   by most wanted, and a ♥ for "I want to go".
 
 It's a static React app, so GitHub Pages can host it. Nothing about any trip is in
-this repository: trips live in the browser or in Firebase, behind a random share link.
+this repository: trips live in Firebase, behind a random share link. The published
+site's Firebase web config is in `src/store/index.ts`; that config is meant to be
+public, and `firestore.rules` is what protects the data.
 
 ## Two ways it saves
 
 | Mode | When | Who sees changes |
 | --- | --- | --- |
-| This device only | No Firebase config at build time | Only that browser. Export/Import moves ideas between people by file. |
-| Shared | `FIREBASE_*` repository variables are set | Everyone with the trip's share link, live. |
+| Shared (the published site) | Production builds | Everyone with the trip's share link, live. |
+| This device only | `npm run dev` and tests, unless `VITE_FIREBASE_*` is set | Only that browser. Export/Import moves ideas between people by file. |
 
-### Turning on shared mode (Firebase free Spark plan, no card needed)
+### Setting up the Firebase backend (free Spark plan, no card needed)
 
 1. In the [Firebase console](https://console.firebase.google.com), add a project.
    Google Analytics isn't needed.
@@ -28,8 +30,8 @@ this repository: trips live in the browser or in Firebase, behind a random share
    and publish.
 4. **Project settings → Your apps → Web (</>)**, register an app, and copy
    `apiKey`, `projectId` and `appId` from the config it shows.
-5. In this repo, **Settings → Secrets and variables → Actions → Variables**, add
-   `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID` and `FIREBASE_APP_ID`.
+5. Put them in `PUBLISHED` in `src/store/index.ts`, or set the repository variables
+   `FIREBASE_API_KEY`, `FIREBASE_PROJECT_ID` and `FIREBASE_APP_ID`, which override it.
    (A Firebase web config is meant to be public; the rules are what protect data.)
 6. Re-run the **Deploy to GitHub Pages** workflow, open the site, start a trip and
    use **⋯ → Copy share link** to send it to the others.
